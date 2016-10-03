@@ -85,4 +85,24 @@ http://localhost:8080/firstMVC/view/loginform.jsp로 이동해 당신이 회원�
 
 2. 파일, 디렉터리 설명
 
-* 1)# # # 
+* firstMVC : 프로젝트 명
+    ㄴsrc
+        ㄴController : MVC의 컨트롤러 패키지
+            ㄴDoLogin.java 서블릿
+            ㄴDoRegister.java 서블릿
+            ㄴHome.java 서블릿
+        ㄴModel : MVC의 모델 패키지
+            ㄴCustomer.java 클래스
+        ㄴService
+            ㄴCustomerService.java 클래스 (싱글톤)
+    ㄴWebContent : /루트
+        ㄴView : MVC의 뷰
+            ㄴerror.jsp
+            ㄴloginFailed.jsp
+            ㄴloginSuccess.jsp
+            ㄴloginform.jsp
+            ㄴforgotform.jsp
+            ㄴregisterFailed.jsp
+            ㄴregisterSuccess.jsp
+            ㄴregisterform.jsp
+            ㄴshowCustomers.jsp
