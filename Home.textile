@@ -1,0 +1,20 @@
+/* 
+ * wiki update 16/10/03
+ * 저의 첫 MVC 프로젝트에 오신 여러분을 환영합니다!
+ * 컴퓨터로 무언가 만들어 누군가에게 즐거움을 나에게는 성장하는 기회를 갖는 것을 즐기는 백승찬입니다.
+ * 추후 Let-Me-In 프로젝트를 진행하기 위해 웹 프레임워크를 공부하며 MVC모델을 실습해보고 있습니다.
+ * 
+ * - 제목 : 백승찬 홈페이지
+ * - git url : github.com/mokdonjr/firstMVC
+ * - 제작 목적 : MVC패턴 연습 및 Let-Me-In 소개 홈페이지 제작
+ * - 사용 언어 : Java, JSP, HTML, JavaScript, CSS
+ * - 개발 플랫폼 : Window10, eclipse IDE, Tomcat 7 (WAS)
+ * - 그 외 : BootStrap, Maven, JSP EL
+ * - 오픈소스 : 
+ * - 현재까지 개발한 주요 기능 : 회원가입, 로그인
+ * - 진행중 : 회원가입 시 테이블이 유지가 안되는 문제 해결, 내 포트폴리오 정보를 담을 템플릿 제작
+ * - 목표 : About me, Product, Let-Me-In Community, Contact 구현 + Product사용중인 지도 제작
+ * - 문의 : mokdonjr@naver.com
+ */
+
+
