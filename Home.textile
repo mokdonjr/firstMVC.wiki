@@ -19,7 +19,7 @@
 
 1. 홈페이지 이용 방법
 
-1) 홈페이지
+* 1) 홈페이지
 http://localhost:8080/firstMVC/ 으로 접속 시 web.xml에 여러 설정 정보가 담겨있는데 내부에 default로 index.jsp가 작성되어있다. 때문에, http://localhost:8080/firstMVC/index.jsp 로 이동이 된다.
 
 cf> web.xml
@@ -37,45 +37,47 @@ cf> web.xml
   </welcome-file-list>
 </web-app>
 
-2) 회원가입
+* 2) 회원가입
 회원은 홈페이지 관리자인 백승찬이 지정한 오직 한개의 아이디만 존재한다. 그러므로 회원가입을 눌러 양식을 제출한다.
 http://localhost:8080/firstMVC/home?action=register 라고 url이 입력되는데
-- 'home'은 Home.java 서블릿 클래스에 url이 mapping되어있다. ( @WebServlet("/home") )
-- 그리고 home으로 action=register라는 파라미터가 전달이되는데, 이는 get방식이기 때문에 url에 그대로 파라미터값이 보이는 것이며Home.java에서 action의 파라미터 값을 문자열로 전달 받아 그 값인register에 맞는 view 페이지로 포워딩하기 위함이다. http://localhost:8080/firstMVC/view/registerform.jsp 으로 이동된 것을 볼 수 있다.
 
-3) 회원가입 비지니스 로직
+# - 'home'은 Home.java 서블릿 클래스에 url이 mapping되어있다. ( @WebServlet("/home") )
+
+# - 그리고 home으로 action=register라는 파라미터가 전달이되는데, 이는 get방식이기 때문에 url에 그대로 파라미터값이 보이는 것이며Home.java에서 action의 파라미터 값을 문자열로 전달 받아 그 값인register에 맞는 view 페이지로 포워딩하기 위함이다. http://localhost:8080/firstMVC/view/registerform.jsp 으로 이동된 것을 볼 수 있다.
+
+* 3) 회원가입 비지니스 로직
 registerform.jsp내 모든 양식을 작성한 후 제출하면 http://localhost:8080/firstMVC/doRegister 라고 url입력된다.
 
-- 'doRegister'는 DoRegister.java 서블릿 클래스에 url이 mapping되어있다. ( @WebServlet("/doRegister") )
+# - 'doRegister'는 DoRegister.java 서블릿 클래스에 url이 mapping되어있다. ( @WebServlet("/doRegister") )
 
-- 그리고 doRegister로 어떠한 파라미터가 전달되는지는 post방식이기 때문에 보이지 않고 Http프로토콜 메시지 내부에 담겨 전달된다.
+# - 그리고 doRegister로 어떠한 파라미터가 전달되는지는 post방식이기 때문에 보이지 않고 Http프로토콜 메시지 내부에 담겨 전달된다.
 (id, password, checkPassword, gender, birth, name, phone, email의 파라미터 값이 DoRegister.java로 전달된다. 이는 추후에 당신이 등록한 회원정보를 관리하기위해 Customer.java라는 클래스에 정의한 속성들이다.)
 
-- 만약 여기서 당신이 '회원 아이디가 중복된 아이디를 입력' 하였거나 '비밀번호와 비밀번호 확인이 일치하지 않다(password == checkPassword)' 의 경우 registerform.jsp의 모든 양식을 입력 제출했을 때, http://localhost:8080/firstMVC/view/registerFailed.jsp로 이동된다.
+# - 만약 여기서 당신이 '회원 아이디가 중복된 아이디를 입력' 하였거나 '비밀번호와 비밀번호 확인이 일치하지 않다(password == checkPassword)' 의 경우 registerform.jsp의 모든 양식을 입력 제출했을 때, http://localhost:8080/firstMVC/view/registerFailed.jsp로 이동된다.
  그리고 이 에러페이지에서 당신이 어떠한 입력오류를 발생시켰는지 JSP EL (ExpressionLanguage)를 이용해 출력해준다.
 
-- 그리고 당신이 '회원 아이디가 중복되지 않은 새로운 아이디를 입력' 하고 '비밀번호와 비밀번호 확인 값이 일치한다' 면 DoRegister.java에서 '싱글톤'으로 작성된 CustomerService.java 클래스 객체의 addCustomer()메소드를 통해 HashMap의 구조로 저장된다. (K값 id, V값 password) 
+# - 그리고 당신이 '회원 아이디가 중복되지 않은 새로운 아이디를 입력' 하고 '비밀번호와 비밀번호 확인 값이 일치한다' 면 DoRegister.java에서 '싱글톤'으로 작성된 CustomerService.java 클래스 객체의 addCustomer()메소드를 통해 HashMap의 구조로 저장된다. (K값 id, V값 password) 
 그리고 DoRegister.java에서 가입에 성공했다는 페이지인 http://localhost:8080/firstMVC/view/registerSuccess.jsp로 포워딩해주며, 이 registerSuccess.jsp페이지 에서 당신이 성공적으로 입력한 회원 내역을 JSP EL를 이용해 출력해준다.
 
-4) 회원가입 확인
+* 4) 회원가입 확인
 당신이 회원가입을 해두었고, 백승찬이 기본적으로 관리자의 계정을 만들어 두었기 때문에 이제 총 회원 수는 2명일 것이다.
 '관리자 모드로 회원가입 현황 보기' 를 클릭하면 http://localhost:8080/firstMVC/home?action=showCustomers 로 이동한다.
 Home.java 서블릿에서 showCustomers라는 파라미터값을 받으면 http://localhost:8080/firstMVC/view/showCustomers.jsp 페이지로 포워딩한다.
 이 JSP페이지에 역시 JSP ExpressionLanguage를 이용해 현재 총 회원 size를 출력한다.
 
-5) 로그인
+* 5) 로그인
 http://localhost:8080/firstMVC/view/loginform.jsp로 이동해 당신이 회원가입한 id와 password를 입력한다.
 입력 후 제출하면 http://localhost:8080/firstMVC/doLogin 라고 url에 작성된다. 
 
-- 'doLogin'은 DoLogin.java는 서블릿 클래스에 url이 mapping되어있다. ( @WebServlet("/doLogin") )
+# - 'doLogin'은 DoLogin.java는 서블릿 클래스에 url이 mapping되어있다. ( @WebServlet("/doLogin") )
 
-- 제출 시 아이디와 비밀번호는 민감한 정보이기에 post방식으로 전달되어 url에 파라미터값이 보이지 않고 Http프로토콜 내부에 포함되어 전달된다.
+# - 제출 시 아이디와 비밀번호는 민감한 정보이기에 post방식으로 전달되어 url에 파라미터값이 보이지 않고 Http프로토콜 내부에 포함되어 전달된다.
 
-- 만약 '없는 아이디'또는 '아이디에 대한 비밀번호가 맞지 않는 경우' 제출 시, DoLogin.java는 CustomerService 싱글톤 객체의 login()메소드를 이용해 검사하여 http://localhost:8080/firstMVC/view/loginFailed.jsp 페이지로 포워딩하며 이 오류페이지로 당신이 입력한 아이디와 비밀번호를 전달해줄 것이다. 이 페이지는 JSP EL을 이용해 당신의 오류를 출력해준다.
+# - 만약 '없는 아이디'또는 '아이디에 대한 비밀번호가 맞지 않는 경우' 제출 시, DoLogin.java는 CustomerService 싱글톤 객체의 login()메소드를 이용해 검사하여 http://localhost:8080/firstMVC/view/loginFailed.jsp 페이지로 포워딩하며 이 오류페이지로 당신이 입력한 아이디와 비밀번호를 전달해줄 것이다. 이 페이지는 JSP EL을 이용해 당신의 오류를 출력해준다.
 
-- 그리고 당신이 '존재하는 아이디' 그리고 '아이디에 대한 비밀번호가 일치' 하는 경우, DoLogin.java서블릿은 http://localhost:8080/firstMVC/view/loginSuccess.jsp 페이지로 포워딩해준다.
+# - 그리고 당신이 '존재하는 아이디' 그리고 '아이디에 대한 비밀번호가 일치' 하는 경우, DoLogin.java서블릿은 http://localhost:8080/firstMVC/view/loginSuccess.jsp 페이지로 포워딩해준다.
 
-이렇게 해서 회원가입을 하고 로그인을 하고 회원가입이 잘 되었는지 확인 할 수 있게 그리고 이러한 과정중에 오류가 발생했을 때 어떤 오류가 발생했는지, 그리고 당신이 작성한 정보를 제공하고있다.
+* 이렇게 해서 회원가입을 하고 로그인을 하고 회원가입이 잘 되었는지 확인 할 수 있게 그리고 이러한 과정중에 오류가 발생했을 때 어떤 오류가 발생했는지, 그리고 당신이 작성한 정보를 제공하고있다.
 
 
 2. UML
