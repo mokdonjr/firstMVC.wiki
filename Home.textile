@@ -43,7 +43,7 @@ http://localhost:8080/firstMVC/home?action=register 라고 url이 입력되는�
 
 # - 'home'은 Home.java 서블릿 클래스에 url이 mapping되어있다. ( @WebServlet("/home") )
 
-# # - 그리고 home으로 action=register라는 파라미터가 전달이되는데, 이는 get방식이기 때문에 url에 그대로 파라미터값이 보이는 것이며Home.java에서 action의 파라미터 값을 문자열로 전달 받아 그 값인register에 맞는 view 페이지로 포워딩하기 위함이다. http://localhost:8080/firstMVC/view/registerform.jsp 으로 이동된 것을 볼 수 있다.
+## - 그리고 home으로 action=register라는 파라미터가 전달이되는데, 이는 get방식이기 때문에 url에 그대로 파라미터값이 보이는 것이며Home.java에서 action의 파라미터 값을 문자열로 전달 받아 그 값인register에 맞는 view 페이지로 포워딩하기 위함이다. http://localhost:8080/firstMVC/view/registerform.jsp 으로 이동된 것을 볼 수 있다.
 
 * 3) 회원가입 비지니스 로직
 registerform.jsp내 모든 양식을 작성한 후 제출하면 http://localhost:8080/firstMVC/doRegister 라고 url입력된다.
